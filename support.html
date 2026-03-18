@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Curio: AI Engineer Map</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #121212; --surface: #1E1E1E; --border: #2A2A2A;
+      --accent: #6C63FF; --accent-lt: #8B85FF;
+      --text: #E8E8E8; --muted: #9E9E9E;
+    }
+    html { scroll-behavior: smooth; }
+    body { background-color: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 16px; line-height: 1.7; }
+    header { background: linear-gradient(135deg, #1A1830 0%, #121212 100%); border-bottom: 1px solid var(--border); padding: 48px 24px 40px; text-align: center; }
+    header h1 { font-size: 2rem; background: linear-gradient(135deg, var(--accent), var(--accent-lt)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+    header p { color: var(--muted); font-size: 1.05rem; }
+    .container { max-width: 720px; margin: 0 auto; padding: 48px 24px 80px; }
+    h2 { color: var(--accent-lt); font-size: 1.4rem; margin: 40px 0 16px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    h2:first-of-type { margin-top: 0; }
+    p, li { color: var(--text); margin-bottom: 12px; }
+    a { color: var(--accent-lt); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+    .faq-item h3 { color: var(--accent-lt); font-size: 1.1rem; margin-bottom: 8px; }
+    .faq-item p { color: var(--muted); margin-bottom: 0; }
+    .contact-card { background: linear-gradient(135deg, #1A1830, var(--surface)); border: 1px solid var(--accent); border-radius: 16px; padding: 32px; text-align: center; margin-top: 40px; }
+    .contact-card h2 { border: none; margin: 0 0 12px; text-align: center; }
+    .contact-card a.btn { display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-lt)); color: white; padding: 12px 32px; border-radius: 8px; font-weight: 600; margin-top: 16px; text-decoration: none; }
+    footer { text-align: center; padding: 32px 24px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Curio Support</h1>
+  <p>We're here to help you on your learning journey</p>
+</header>
+<div class="container">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>How do I import a curriculum?</h3><p>Open any LLM (ChatGPT, Claude, Gemini), paste the mega-prompt Curio generates for you, copy the JSON response, and paste it into Curio's import screen. The app handles the rest.</p></div>
+  <div class="faq-item"><h3>Can I study more than one topic?</h3><p>Yes! Curio supports up to 2 active Learning Realms at once. Each realm has its own curriculum, XP, streaks, and progress. Archive a realm to free up a slot.</p></div>
+  <div class="faq-item"><h3>How does spaced repetition work?</h3><p>Curio uses the SM-2 algorithm (same as Anki). Rate flashcards Again/Hard/Good/Easy and Curio schedules the next review at the optimal moment before you forget.</p></div>
+  <div class="faq-item"><h3>Is my data stored in the cloud?</h3><p>All data is stored locally on your device first. If iCloud is enabled, Curio syncs across Apple devices via CloudKit. No data is sent to third-party servers.</p></div>
+  <div class="faq-item"><h3>Does Curio work offline?</h3><p>Yes! Flashcards, quizzes, build tasks, and Feynman sessions all work offline. Only YouTube videos and weekly sync need internet.</p></div>
+  <div class="faq-item"><h3>Can I use any LLM?</h3><p>Absolutely. Curio is LLM-agnostic — works with ChatGPT, Claude, Gemini, or any model that outputs JSON.</p></div>
+
+  <h2>Troubleshooting</h2>
+  <div class="faq-item"><h3>JSON import isn't working</h3><p>Copy the complete JSON output from your LLM. If import fails, ask your LLM to "output only the raw JSON with no explanation."</p></div>
+  <div class="faq-item"><h3>My streak disappeared</h3><p>Streaks reset if you miss a day without using a streak freeze. Each realm gets one free freeze per week.</p></div>
+  <div class="faq-item"><h3>iCloud sync isn't working</h3><p>Ensure iCloud is enabled in Settings → [Your Name] → iCloud. Sync may take a few minutes on first setup.</p></div>
+
+  <div class="contact-card">
+    <h2>Still Need Help?</h2>
+    <p>Reach out and we'll get back to you as soon as possible.</p>
+    <a class="btn" href="mailto:gopalbagaswar7@gmail.com">Contact Support</a>
+  </div>
+</div>
+<footer><p>&copy; 2026 Curio. All rights reserved. | <a href="privacy.html">Privacy Policy</a> | <a href="terms.html">Terms</a></p></footer>
+</body>
+</html>

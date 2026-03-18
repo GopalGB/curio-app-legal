@@ -1,69 +1,652 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Curio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; padding: 20px; }
-        .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #10B981; }
-        h2 { font-size: 20px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; color: #1a1a1a; }
-        p, li { font-size: 15px; color: #4a4a4a; margin-bottom: 12px; }
-        ul { padding-left: 24px; }
-        .date { font-size: 13px; color: #9CA3AF; margin-bottom: 24px; }
-        .contact { background: #f0fdf4; padding: 16px; border-radius: 12px; margin-top: 24px; }
-        .contact a { color: #10B981; text-decoration: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Curio: AI Engineer Map</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #121212;
+      --surface:   #1E1E1E;
+      --border:    #2A2A2A;
+      --accent:    #6C63FF;
+      --accent-lt: #8B85FF;
+      --text:      #E8E8E8;
+      --muted:     #9E9E9E;
+      --danger:    #FF6B6B;
+      --success:   #4CAF50;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #1A1830 0%, #121212 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .app-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    header h1 span { color: var(--accent-lt); }
+
+    header p.subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chip.green { border-color: var(--success); color: var(--success); }
+    .chip.purple { border-color: var(--accent); color: var(--accent-lt); }
+
+    /* ── LAYOUT ── */
+    .page-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── TABLE OF CONTENTS ── */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-lt);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 24px;
+    }
+
+    .toc li { font-size: 14px; }
+
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--accent-lt); }
+
+    /* ── SECTIONS ── */
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 24px;
+    }
+
+    section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2 .num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 7px;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-lt);
+      margin: 20px 0 8px;
+    }
+
+    p { margin-bottom: 14px; color: var(--text); }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    /* ── CALLOUT BOXES ── */
+    .callout {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .callout.green {
+      background: rgba(76, 175, 80, 0.08);
+      border-left: 3px solid var(--success);
+      color: #A5D6A7;
+    }
+
+    .callout.purple {
+      background: rgba(108, 99, 255, 0.08);
+      border-left: 3px solid var(--accent);
+      color: #C5C0FF;
+    }
+
+    .callout.yellow {
+      background: rgba(255, 193, 7, 0.08);
+      border-left: 3px solid #FFC107;
+      color: #FFE082;
+    }
+
+    .callout strong { display: block; margin-bottom: 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+    /* ── DATA TABLE ── */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin: 20px 0;
+    }
+
+    .data-table th {
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+
+    .data-table .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .tag.local { background: rgba(76, 175, 80, 0.15); color: var(--success); }
+    .tag.never { background: rgba(255, 107, 107, 0.15); color: var(--danger); }
+
+    /* ── CONTACT CARD ── */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .contact-row .label {
+      color: var(--muted);
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+
+    .contact-row a { color: var(--accent-lt); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent-lt); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .toc ol { grid-template-columns: 1fr; }
+      .data-table { font-size: 13px; }
+      .data-table th, .data-table td { padding: 8px 10px; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <p class="date">Last updated: March 17, 2026</p>
 
-        <p>Curio ("we", "our", or "the app") is committed to protecting your privacy. This Privacy Policy explains how we handle information when you use Curio - Learn Anything.</p>
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="app-badge">
+    <span class="dot"></span>
+    Curio: AI Engineer Map
+  </div>
+  <h1>Privacy <span>Policy</span></h1>
+  <p class="subtitle">We built Curio to help you learn, not to collect your data. Here is exactly what that means.</p>
+  <div class="meta-chips">
+    <span class="chip green">No personal data collected</span>
+    <span class="chip green">No tracking or analytics</span>
+    <span class="chip green">All data stays on your device</span>
+    <span class="chip purple">Effective: March 14, 2026</span>
+  </div>
+</header>
 
-        <h2>Information We Collect</h2>
-        <p>Curio is designed with privacy as a core principle. We collect <strong>minimal data</strong>:</p>
-        <ul>
-            <li><strong>Study Progress Data:</strong> Your learning progress, quiz scores, streak counts, and study time are stored locally on your device using Apple's SwiftData framework.</li>
-            <li><strong>Notification Preferences:</strong> Your notification settings (time, enabled/disabled) are stored locally on your device.</li>
-            <li><strong>Curriculum Content:</strong> Any curriculum you import or create is stored locally on your device.</li>
-        </ul>
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="page-wrap">
 
-        <h2>Data Storage</h2>
-        <p>All your data is stored <strong>locally on your device</strong>. If you have iCloud enabled, your data may sync across your Apple devices via Apple's CloudKit service, which is governed by <a href="https://www.apple.com/legal/privacy/" style="color: #10B981;">Apple's Privacy Policy</a>.</p>
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#data-collected">Data We Collect</a></li>
+      <li><a href="#data-not-collected">Data We Do Not Collect</a></li>
+      <li><a href="#local-storage">Local Storage</a></li>
+      <li><a href="#cloudkit">CloudKit Sync</a></li>
+      <li><a href="#third-parties">Third-Party Services</a></li>
+      <li><a href="#children">Children's Privacy</a></li>
+      <li><a href="#your-rights">Your Rights</a></li>
+      <li><a href="#data-security">Data Security</a></li>
+      <li><a href="#changes">Policy Changes</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
 
-        <h2>Data We Do NOT Collect</h2>
-        <ul>
-            <li>We do <strong>not</strong> collect personal information (name, email, phone number)</li>
-            <li>We do <strong>not</strong> use analytics or tracking SDKs</li>
-            <li>We do <strong>not</strong> share any data with third parties</li>
-            <li>We do <strong>not</strong> display advertisements</li>
-            <li>We do <strong>not</strong> use cookies or web tracking</li>
-        </ul>
-
-        <h2>Third-Party Services</h2>
-        <p>Curio does not integrate any third-party analytics, advertising, or tracking services. The only external service used is Apple's CloudKit for optional iCloud sync, which is an Apple first-party service.</p>
-
-        <h2>Notifications</h2>
-        <p>Curio may send local notifications (daily reminders, streak alerts, micro-quizzes) if you grant permission. These notifications are generated entirely on your device and do not involve any external servers.</p>
-
-        <h2>Children's Privacy</h2>
-        <p>Curio does not knowingly collect information from children under 13. The app is a learning tool suitable for all ages and does not require any personal information to function.</p>
-
-        <h2>Data Deletion</h2>
-        <p>You can delete all your data at any time by using the "Reset All Progress" option in Settings, or by deleting the app from your device. If you use iCloud sync, you can also delete your data from iCloud via your device's Settings.</p>
-
-        <h2>Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated "Last updated" date.</p>
-
-        <div class="contact">
-            <h2 style="margin-top: 0;">Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy, please contact us at:<br>
-            <a href="mailto:curio.app.help@gmail.com">curio.app.help@gmail.com</a></p>
-        </div>
+  <!-- 1. OVERVIEW -->
+  <section id="overview">
+    <h2><span class="num">1</span> Overview</h2>
+    <p>
+      This Privacy Policy describes how <strong>Curio: AI Engineer Map</strong> ("Curio", "the App", "we", "us") handles information when you use our iOS and Android application. Curio is developed and operated by <strong>Gopal Bagaswar</strong>, an independent developer.
+    </p>
+    <div class="callout green">
+      <strong>The short version</strong>
+      Curio stores your learning progress, streaks, quiz scores, and notes exclusively on your device. We do not collect, transmit, sell, or share any personal data. There are no user accounts, no login, no analytics, and no advertising.
     </div>
+    <p>
+      This policy applies to the Curio iOS app (bundle ID <code>com.gopal.Curio</code>) and the Curio Android app (package <code>com.gopal.curio</code>). By installing or using the App, you acknowledge you have read and understood this policy.
+    </p>
+  </section>
+
+  <!-- 2. DATA WE COLLECT -->
+  <section id="data-collected">
+    <h2><span class="num">2</span> Data We Collect</h2>
+    <p>
+      Curio collects a minimal set of data required to function as a personalized learning companion. All of this data is generated by your interactions with the App and is stored <strong>only on your device</strong>.
+    </p>
+
+    <table class="data-table" aria-label="Data collected by category">
+      <thead>
+        <tr>
+          <th>Data Type</th>
+          <th>Purpose</th>
+          <th>Where Stored</th>
+          <th>Shared?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Learning progress<br><small style="color:var(--muted)">Topics completed, day progress</small></td>
+          <td>Track curriculum advancement</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>Study streaks<br><small style="color:var(--muted)">Daily session dates</small></td>
+          <td>Streak tracking &amp; gamification</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>Quiz scores<br><small style="color:var(--muted)">Correct/incorrect answers, session history</small></td>
+          <td>Spaced repetition, adaptive learning</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>Flashcard review data<br><small style="color:var(--muted)">Review intervals, confidence ratings</small></td>
+          <td>Spaced repetition algorithm</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>User notes<br><small style="color:var(--muted)">Feynman session notes, study notes</small></td>
+          <td>Personal learning journal</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>XP and level data<br><small style="color:var(--muted)">Experience points, achievements</small></td>
+          <td>Gamification and motivation</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>Curriculum configuration<br><small style="color:var(--muted)">Imported JSON, selected coach/LLM preferences</small></td>
+          <td>Personalize your learning path</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+        <tr>
+          <td>Focus timer sessions<br><small style="color:var(--muted)">Duration, completion status</small></td>
+          <td>Study session tracking</td>
+          <td><span class="tag local">Device only</span></td>
+          <td><span class="tag never">Never</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      On iOS, this data is stored using <strong>SwiftData</strong>. On Android, it is stored using <strong>Room database</strong>. Both are local, on-device storage solutions provided by the respective operating systems.
+    </p>
+  </section>
+
+  <!-- 3. DATA WE DO NOT COLLECT -->
+  <section id="data-not-collected">
+    <h2><span class="num">3</span> Data We Do Not Collect</h2>
+    <p>The following categories of data are <strong>never collected</strong> by Curio under any circumstances:</p>
+    <ul>
+      <li>Name, email address, phone number, or any other personally identifiable information (PII)</li>
+      <li>Device identifiers (IDFA, IDFV, Android Advertising ID, or any hardware identifiers)</li>
+      <li>IP addresses or network information</li>
+      <li>Location data (GPS or network-based)</li>
+      <li>Crash reports or diagnostic logs (sent to us)</li>
+      <li>Usage analytics or behavioral tracking</li>
+      <li>App usage frequency, session duration, or feature engagement data</li>
+      <li>Financial information or payment data</li>
+      <li>Contacts, calendar, photos, microphone, or camera data</li>
+      <li>Any data from third-party sources</li>
+    </ul>
+    <div class="callout purple">
+      <strong>No accounts required</strong>
+      Curio has no user registration, no login, and no backend server that stores user data. There is no Curio account associated with you. Your learning data belongs entirely to you.
+    </div>
+  </section>
+
+  <!-- 4. LOCAL STORAGE -->
+  <section id="local-storage">
+    <h2><span class="num">4</span> Local Storage</h2>
+    <p>
+      All app data is stored locally on your device using platform-standard storage mechanisms:
+    </p>
+
+    <h3>iOS</h3>
+    <p>
+      Curio uses <strong>SwiftData</strong> (Apple's local persistence framework) to store your learning data. This data resides in the app's sandboxed container on your device. It is subject to iOS standard backup and restore behavior:
+    </p>
+    <ul>
+      <li>Your data may be included in an iTunes or iCloud device backup if you have device-level backups enabled. This is controlled entirely by your iOS settings and is separate from the optional CloudKit feature described in Section 5.</li>
+      <li>Deleting the App removes all locally stored data permanently.</li>
+      <li>Curio does not access any other app's data or files outside its sandbox.</li>
+    </ul>
+
+    <h3>Android</h3>
+    <p>
+      Curio uses <strong>Room database</strong> (Google's SQLite abstraction layer) to store your learning data. This data resides in the app's private internal storage directory:
+    </p>
+    <ul>
+      <li>The data is not accessible to other applications.</li>
+      <li>Android Auto Backup may include this data in your Google account backups if Auto Backup is enabled in your device settings. You can disable this in your device's Google account settings.</li>
+      <li>Uninstalling the App removes all locally stored data permanently.</li>
+    </ul>
+
+    <div class="callout yellow">
+      <strong>Data loss warning</strong>
+      Because all data is stored locally, uninstalling the App will permanently delete your progress, streaks, notes, and quiz history unless you have a backup in place (device backup or CloudKit sync on iOS).
+    </div>
+  </section>
+
+  <!-- 5. CLOUDKIT SYNC -->
+  <section id="cloudkit">
+    <h2><span class="num">5</span> CloudKit Sync (iOS, Optional)</h2>
+    <p>
+      Curio for iOS includes an <strong>optional</strong> iCloud sync feature powered by Apple's CloudKit framework. This feature is not enabled by default and requires explicit action on your part to activate.
+    </p>
+
+    <h3>What CloudKit sync does</h3>
+    <p>
+      When you choose to enable CloudKit sync, your Curio learning data (progress, streaks, quiz scores, notes, XP) is synchronized to your personal iCloud account. This allows you to:
+    </p>
+    <ul>
+      <li>Restore your data if you get a new iPhone</li>
+      <li>Continue learning seamlessly after reinstalling the app</li>
+    </ul>
+
+    <h3>Who controls the data</h3>
+    <p>
+      CloudKit data is stored in <strong>your private iCloud account</strong>. Gopal Bagaswar and the Curio development team have <strong>no access</strong> to your CloudKit data. Apple acts as the data processor under your existing Apple ID agreement. Your data in iCloud is subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-lt)">Apple's Privacy Policy</a>.
+    </p>
+
+    <h3>Enabling and disabling</h3>
+    <p>
+      You can enable or disable iCloud sync at any time from within the App's settings, or by managing app access to iCloud in your iOS Settings under your Apple ID. Disabling sync does not delete data already stored on your device; it only stops future synchronization.
+    </p>
+
+    <div class="callout purple">
+      <strong>CloudKit is not available on Android</strong>
+      The optional CloudKit sync feature is exclusive to iOS. Android users' data remains entirely on-device with no cloud sync component at this time.
+    </div>
+  </section>
+
+  <!-- 6. THIRD-PARTY SERVICES -->
+  <section id="third-parties">
+    <h2><span class="num">6</span> Third-Party Services</h2>
+    <p>
+      Curio does not integrate any third-party analytics, advertising, crash reporting, or data collection SDKs. We do not share your data with any third parties.
+    </p>
+    <p>
+      The App may display links or references to external content such as YouTube videos and podcasts as part of the curated curriculum. These links open in your system browser or the YouTube/podcast application on your device. Curio has no control over the privacy practices of those external services. Please review the privacy policies of YouTube (Google LLC) and any podcast platforms you access through those links.
+    </p>
+    <ul>
+      <li><strong>YouTube / Google:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" style="color:var(--accent-lt)">policies.google.com/privacy</a></li>
+      <li><strong>Apple (iCloud / CloudKit):</strong> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-lt)">apple.com/legal/privacy</a></li>
+    </ul>
+    <p>
+      Curio does not use advertising networks, affiliate tracking links, or sponsored content. There are no in-app advertisements and no monetization based on user data.
+    </p>
+  </section>
+
+  <!-- 7. CHILDREN'S PRIVACY -->
+  <section id="children">
+    <h2><span class="num">7</span> Children's Privacy</h2>
+    <p>
+      Curio is designed for adults who are learning AI engineering and software development concepts. The App is not directed at or intended for children under the age of 13 (or under 16 in certain jurisdictions).
+    </p>
+    <p>
+      We do not knowingly collect any personal information from children under 13. Because Curio collects no personal information from anyone, it is inherently compliant with the Children's Online Privacy Protection Act (COPPA) in the United States and similar regulations internationally.
+    </p>
+    <p>
+      If you believe a child under 13 has provided information through the App, please contact us at the address in Section 11 and we will take appropriate action.
+    </p>
+  </section>
+
+  <!-- 8. YOUR RIGHTS -->
+  <section id="your-rights">
+    <h2><span class="num">8</span> Your Rights and Control</h2>
+    <p>Because all data is stored on your device, you have complete and direct control over it at all times:</p>
+
+    <h3>Access and deletion</h3>
+    <p>
+      You can view all your data directly within the App. You can delete all app data at any time by uninstalling the App. On iOS, you may also use the "Reset All Data" option within the App's settings if available, or clear app data via iOS Settings.
+    </p>
+
+    <h3>Data portability</h3>
+    <p>
+      Curio supports curriculum import via JSON file. While full data export is not yet a built-in feature, your data is stored in standard SQLite format on Android (via Room) and SwiftData on iOS, both of which are accessible through device-level backup mechanisms.
+    </p>
+
+    <h3>GDPR (European Users)</h3>
+    <p>
+      If you are located in the European Economic Area (EEA), you have rights under the General Data Protection Regulation (GDPR) including the right to access, correct, and erase your data. Because Curio stores all data locally on your device and transmits none of it to us, you can exercise these rights directly by managing your device and the App. For any questions, contact us at the address in Section 11.
+    </p>
+
+    <h3>CCPA (California Residents)</h3>
+    <p>
+      Curio does not sell personal information. Because we do not collect personal information, the California Consumer Privacy Act (CCPA) disclosure obligations regarding data sale and sharing do not apply. California residents may contact us for any privacy-related inquiries.
+    </p>
+  </section>
+
+  <!-- 9. DATA SECURITY -->
+  <section id="data-security">
+    <h2><span class="num">9</span> Data Security</h2>
+    <p>
+      Your data's security is primarily provided by the security mechanisms of your device and operating system:
+    </p>
+    <ul>
+      <li>iOS and Android both encrypt data stored on the device when a passcode or biometric lock is enabled.</li>
+      <li>App sandbox isolation prevents other apps from accessing Curio's stored data.</li>
+      <li>iCloud data (when CloudKit sync is enabled) is encrypted in transit and at rest by Apple.</li>
+    </ul>
+    <p>
+      We recommend using a device passcode and keeping your operating system up to date to maximize the security of your on-device data. Since Curio has no backend servers or databases, there is no server-side data to breach.
+    </p>
+  </section>
+
+  <!-- 10. CHANGES -->
+  <section id="changes">
+    <h2><span class="num">10</span> Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time as the App adds new features. When we make material changes, we will update the "Effective Date" at the top of this document. We will notify you of significant changes through an in-app notice on the next App launch following the update.
+    </p>
+    <p>
+      We encourage you to review this policy periodically. The most current version will always be available within the App and on the App's App Store and Google Play listing pages.
+    </p>
+    <p>
+      Continued use of the App after changes take effect constitutes your acceptance of the updated policy.
+    </p>
+  </section>
+
+  <!-- 11. CONTACT -->
+  <section id="contact">
+    <h2><span class="num">11</span> Contact</h2>
+    <p>If you have questions, concerns, or requests related to this Privacy Policy, please contact us:</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <span class="label">Developer</span>
+        <span>Gopal Bagaswar</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">Email</span>
+        <a href="mailto:gopalbagaswar7@gmail.com">gopalbagaswar7@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">App</span>
+        <span>Curio: AI Engineer Map</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">iOS Bundle</span>
+        <span>com.gopal.Curio</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">Android</span>
+        <span>com.gopal.curio</span>
+      </div>
+    </div>
+    <p style="margin-top:16px; font-size:14px; color:var(--muted);">
+      We aim to respond to all privacy inquiries within 30 days.
+    </p>
+  </section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>Curio: AI Engineer Map &mdash; Privacy Policy</p>
+  <p style="margin-top:4px;">Effective Date: <strong>March 14, 2026</strong> &nbsp;&bull;&nbsp; Developer: Gopal Bagaswar</p>
+  <div class="footer-links">
+    <a href="terms.html">Terms of Service</a>
+    <a href="mailto:gopalbagaswar7@gmail.com">Contact</a>
+  </div>
+</footer>
+
 </body>
 </html>

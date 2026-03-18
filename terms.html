@@ -1,76 +1,610 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Terms of Service - Curio</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; padding: 20px; }
-        .container { max-width: 720px; margin: 0 auto; background: #fff; padding: 40px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-        h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; color: #10B981; }
-        h2 { font-size: 20px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; color: #1a1a1a; }
-        p, li { font-size: 15px; color: #4a4a4a; margin-bottom: 12px; }
-        ul { padding-left: 24px; }
-        .date { font-size: 13px; color: #9CA3AF; margin-bottom: 24px; }
-        .contact { background: #f0fdf4; padding: 16px; border-radius: 12px; margin-top: 24px; }
-        .contact a { color: #10B981; text-decoration: none; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Curio: AI Engineer Map</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #121212;
+      --surface:   #1E1E1E;
+      --border:    #2A2A2A;
+      --accent:    #6C63FF;
+      --accent-lt: #8B85FF;
+      --text:      #E8E8E8;
+      --muted:     #9E9E9E;
+      --danger:    #FF6B6B;
+      --success:   #4CAF50;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1A1830 0%, #121212 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .app-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 16px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .app-badge .dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    header h1 {
+      font-size: clamp(24px, 5vw, 36px);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    header h1 span { color: var(--accent-lt); }
+
+    header p.subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .chip.purple { border-color: var(--accent); color: var(--accent-lt); }
+
+    .page-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 48px;
+    }
+
+    .toc h2 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent-lt);
+      margin-bottom: 16px;
+    }
+
+    .toc ol {
+      padding-left: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 24px;
+    }
+
+    .toc li { font-size: 14px; }
+
+    .toc a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .toc a:hover { color: var(--accent-lt); }
+
+    section {
+      margin-bottom: 48px;
+      scroll-margin-top: 24px;
+    }
+
+    section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    section h2 .num {
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 2px 7px;
+      min-width: 26px;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-lt);
+      margin: 20px 0 8px;
+    }
+
+    p { margin-bottom: 14px; color: var(--text); }
+
+    ul, ol {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    .callout {
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .callout.purple {
+      background: rgba(108, 99, 255, 0.08);
+      border-left: 3px solid var(--accent);
+      color: #C5C0FF;
+    }
+
+    .callout.yellow {
+      background: rgba(255, 193, 7, 0.08);
+      border-left: 3px solid #FFC107;
+      color: #FFE082;
+    }
+
+    .callout.red {
+      background: rgba(255, 107, 107, 0.08);
+      border-left: 3px solid var(--danger);
+      color: #FFCDD2;
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .contact-row .label {
+      color: var(--muted);
+      min-width: 80px;
+      flex-shrink: 0;
+    }
+
+    .contact-row a { color: var(--accent-lt); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+
+    .disclaimer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 20px 0;
+    }
+
+    .disclaimer-box strong { color: var(--text); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--accent-lt); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .toc ol { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Terms of Service</h1>
-        <p class="date">Last updated: March 17, 2026</p>
 
-        <p>Welcome to Curio - Learn Anything ("Curio", "the app", "we", or "our"). By downloading, installing, or using Curio, you agree to these Terms of Service.</p>
+<!-- ══════════════ HEADER ══════════════ -->
+<header>
+  <div class="app-badge">
+    <span class="dot"></span>
+    Curio: AI Engineer Map
+  </div>
+  <h1>Terms of <span>Service</span></h1>
+  <p class="subtitle">Please read these terms carefully before using Curio. By using the App you agree to be bound by them.</p>
+  <div class="meta-chips">
+    <span class="chip purple">Effective: March 14, 2026</span>
+    <span class="chip">Governing Law: India</span>
+  </div>
+</header>
 
-        <h2>1. Acceptance of Terms</h2>
-        <p>By using Curio, you agree to be bound by these Terms. If you do not agree, please do not use the app.</p>
+<!-- ══════════════ MAIN ══════════════ -->
+<main class="page-wrap">
 
-        <h2>2. Description of Service</h2>
-        <p>Curio is a personal learning companion app that helps you learn any subject through structured curricula, spaced repetition flashcards, quizzes, daily study tracking, and gamified progress. The app is designed to work with AI-generated or manually created learning curricula.</p>
+  <!-- TABLE OF CONTENTS -->
+  <nav class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#acceptance">Acceptance of Terms</a></li>
+      <li><a href="#description">Description of Service</a></li>
+      <li><a href="#license">License to Use</a></li>
+      <li><a href="#ip">Intellectual Property</a></li>
+      <li><a href="#user-content">User Content</a></li>
+      <li><a href="#prohibited">Prohibited Conduct</a></li>
+      <li><a href="#third-party">Third-Party Content</a></li>
+      <li><a href="#disclaimers">Disclaimers</a></li>
+      <li><a href="#liability">Limitation of Liability</a></li>
+      <li><a href="#indemnification">Indemnification</a></li>
+      <li><a href="#termination">Termination</a></li>
+      <li><a href="#governing-law">Governing Law</a></li>
+      <li><a href="#changes">Changes to Terms</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
 
-        <h2>3. User Responsibilities</h2>
-        <ul>
-            <li>You are responsible for any content you import into Curio (e.g., AI-generated curricula).</li>
-            <li>You agree to use the app for lawful personal learning purposes only.</li>
-            <li>You are responsible for maintaining the security of your device and any data stored by the app.</li>
-        </ul>
-
-        <h2>4. Intellectual Property</h2>
-        <p>The Curio app, including its design, code, graphics, and branding, is the intellectual property of the developer. You are granted a limited, non-exclusive, non-transferable license to use the app for personal, non-commercial purposes.</p>
-
-        <h2>5. Content You Create</h2>
-        <p>Any curricula, study data, or content you import or create within Curio remains yours. We do not claim any ownership over your content. Your data is stored locally on your device (and optionally in your iCloud account).</p>
-
-        <h2>6. No Warranties</h2>
-        <p>Curio is provided "as is" without warranties of any kind, either express or implied. We do not guarantee that:</p>
-        <ul>
-            <li>The app will be error-free or uninterrupted</li>
-            <li>Learning outcomes will be achieved by using the app</li>
-            <li>Curriculum content imported from external sources is accurate</li>
-        </ul>
-
-        <h2>7. Limitation of Liability</h2>
-        <p>To the maximum extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of the app.</p>
-
-        <h2>8. Data and Privacy</h2>
-        <p>Your use of Curio is also governed by our <a href="privacy.html" style="color: #10B981;">Privacy Policy</a>. We encourage you to review it.</p>
-
-        <h2>9. Modifications</h2>
-        <p>We reserve the right to modify or discontinue the app at any time. We may update these Terms from time to time, and the updated version will be posted on this page.</p>
-
-        <h2>10. Termination</h2>
-        <p>You may stop using Curio at any time by deleting the app. All locally stored data will be removed when the app is deleted.</p>
-
-        <h2>11. Governing Law</h2>
-        <p>These Terms shall be governed by and construed in accordance with applicable laws, without regard to conflict of law principles.</p>
-
-        <div class="contact">
-            <h2 style="margin-top: 0;">Contact Us</h2>
-            <p>If you have questions about these Terms, contact us at:<br>
-            <a href="mailto:curio.app.help@gmail.com">curio.app.help@gmail.com</a></p>
-        </div>
+  <!-- 1. ACCEPTANCE -->
+  <section id="acceptance">
+    <h2><span class="num">1</span> Acceptance of Terms</h2>
+    <p>
+      These Terms of Service ("Terms") constitute a legally binding agreement between you ("User", "you") and <strong>Gopal Bagaswar</strong> ("Developer", "we", "us", "our"), the individual developer of <strong>Curio: AI Engineer Map</strong> ("App", "Curio").
+    </p>
+    <p>
+      By downloading, installing, or using the App, you confirm that you are at least 13 years of age (or the applicable age of majority in your jurisdiction), have read these Terms, and agree to be legally bound by them. If you do not agree to these Terms, do not use the App.
+    </p>
+    <div class="callout purple">
+      <strong>Apple and Google Platforms</strong>
+      These Terms are between you and Gopal Bagaswar only, not Apple Inc. or Google LLC. Apple and Google are not responsible for the App or its content. Apple's and Google's standard end-user license terms apply as a minimum floor alongside these Terms.
     </div>
+  </section>
+
+  <!-- 2. DESCRIPTION OF SERVICE -->
+  <section id="description">
+    <h2><span class="num">2</span> Description of Service</h2>
+    <p>
+      Curio: AI Engineer Map is a personalized AI engineering learning companion application. The App provides:
+    </p>
+    <ul>
+      <li>Structured daily study plans and curriculum for AI engineering topics</li>
+      <li>Flashcards with a spaced repetition learning system</li>
+      <li>Quizzes and knowledge assessments</li>
+      <li>Curated YouTube video and podcast references</li>
+      <li>Build tasks and project prompts</li>
+      <li>Glossary of AI engineering terms</li>
+      <li>Interview preparation guides</li>
+      <li>Focus timer for study sessions</li>
+      <li>Streak tracking and XP-based gamification</li>
+      <li>Curriculum import via JSON file</li>
+      <li>Optional iCloud sync (iOS only, user-initiated)</li>
+    </ul>
+    <p>
+      The App is available for iOS (bundle ID: <code>com.gopal.Curio</code>) and Android (package: <code>com.gopal.curio</code>).
+    </p>
+    <p>
+      We reserve the right to modify, suspend, or discontinue any feature of the App at any time, with or without notice.
+    </p>
+  </section>
+
+  <!-- 3. LICENSE -->
+  <section id="license">
+    <h2><span class="num">3</span> License to Use</h2>
+
+    <h3>Grant of license</h3>
+    <p>
+      Subject to your compliance with these Terms, Gopal Bagaswar grants you a personal, non-exclusive, non-transferable, revocable, limited license to download and use the App on devices you own or control, solely for your personal, non-commercial educational purposes.
+    </p>
+
+    <h3>License restrictions</h3>
+    <p>You may not, and may not permit others to:</p>
+    <ul>
+      <li>Copy, modify, translate, adapt, or create derivative works of the App</li>
+      <li>Reverse engineer, decompile, disassemble, or attempt to derive the source code of the App</li>
+      <li>Sublicense, sell, resell, transfer, assign, or otherwise exploit the App commercially</li>
+      <li>Remove, obscure, or alter any proprietary notices, labels, or branding in the App</li>
+      <li>Use the App for any purpose other than your personal learning</li>
+    </ul>
+
+    <h3>Platform terms</h3>
+    <p>
+      Your use of the App on iOS is also subject to Apple's <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-lt)">Licensed Application End User License Agreement</a>. Your use on Android is subject to Google Play's terms of service.
+    </p>
+  </section>
+
+  <!-- 4. INTELLECTUAL PROPERTY -->
+  <section id="ip">
+    <h2><span class="num">4</span> Intellectual Property</h2>
+
+    <h3>Ownership</h3>
+    <p>
+      The App, including its code, design, user interface, graphics, text, educational content, curriculum structure, gamification system, and all other components, is the exclusive intellectual property of Gopal Bagaswar and is protected by applicable copyright, trademark, and intellectual property laws.
+    </p>
+
+    <h3>Curriculum content</h3>
+    <p>
+      The curated AI engineering curriculum, topic sequences, flashcard content, quiz questions, glossary definitions, and build task prompts included in the App are original works by Gopal Bagaswar. They are licensed to you for personal use only and may not be reproduced, distributed, or published without written permission.
+    </p>
+
+    <h3>User-imported content</h3>
+    <p>
+      If you import a custom curriculum via the JSON import feature, you represent that you have the right to use that content. Imported content remains your property or that of its original owner. Gopal Bagaswar makes no claim to content you import.
+    </p>
+
+    <h3>Feedback</h3>
+    <p>
+      If you provide feedback, suggestions, or ideas regarding the App, you grant Gopal Bagaswar a worldwide, royalty-free, perpetual license to use that feedback for any purpose, including improving the App, without obligation to compensate you.
+    </p>
+  </section>
+
+  <!-- 5. USER CONTENT -->
+  <section id="user-content">
+    <h2><span class="num">5</span> User Content</h2>
+    <p>
+      Curio stores notes, study journal entries, and other content you create ("User Content") locally on your device. Because all User Content is stored locally and is never transmitted to us, you retain full ownership and responsibility for your User Content.
+    </p>
+    <p>
+      If you enable optional CloudKit sync (iOS), your User Content is synced to your personal iCloud account and is subject to Apple's terms. Gopal Bagaswar does not access, review, or store your User Content on any servers.
+    </p>
+  </section>
+
+  <!-- 6. PROHIBITED CONDUCT -->
+  <section id="prohibited">
+    <h2><span class="num">6</span> Prohibited Conduct</h2>
+    <p>You agree not to use the App to:</p>
+    <ul>
+      <li>Violate any applicable law, regulation, or third-party rights</li>
+      <li>Attempt to gain unauthorized access to any systems or networks</li>
+      <li>Transmit malware, viruses, or any harmful code</li>
+      <li>Interfere with the proper functioning of the App</li>
+      <li>Use automated tools to access, scrape, or extract App content</li>
+      <li>Circumvent any technical measures or license restrictions</li>
+      <li>Impersonate Gopal Bagaswar or misrepresent your affiliation with Curio</li>
+    </ul>
+  </section>
+
+  <!-- 7. THIRD-PARTY CONTENT -->
+  <section id="third-party">
+    <h2><span class="num">7</span> Third-Party Content and Links</h2>
+    <p>
+      The App may include references to external resources, including YouTube videos, podcast episodes, articles, and documentation. These links are provided for your convenience as part of the curated curriculum.
+    </p>
+    <div class="callout yellow">
+      <strong>We are not responsible for third-party content</strong>
+      Curio has no control over, and assumes no responsibility for, the content, accuracy, privacy practices, or availability of any third-party websites or services. Accessing external resources is at your own risk, and such access is governed by the terms and privacy policies of the respective third parties.
+    </div>
+    <p>
+      The inclusion of a link to an external resource does not imply our endorsement of, or affiliation with, that resource or its owner.
+    </p>
+  </section>
+
+  <!-- 8. DISCLAIMERS -->
+  <section id="disclaimers">
+    <h2><span class="num">8</span> Disclaimers</h2>
+
+    <div class="disclaimer-box">
+      <strong>AS-IS BASIS.</strong> The App is provided "as is" and "as available" without warranties of any kind, either express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, accuracy, completeness, reliability, or non-infringement. Gopal Bagaswar does not warrant that the App will be uninterrupted, error-free, or free of viruses or other harmful components.
+    </div>
+
+    <h3>Educational content</h3>
+    <p>
+      The curriculum, flashcards, quiz questions, and educational materials in Curio are intended solely for personal learning and do not constitute professional advice. Curio does not guarantee that completing the curriculum will result in any particular career outcome, job placement, certification, or level of competence.
+    </p>
+
+    <h3>AI engineering field</h3>
+    <p>
+      The field of artificial intelligence and machine learning evolves rapidly. While we strive to keep curriculum content current, some material may become outdated. You are encouraged to verify information against current industry sources.
+    </p>
+
+    <h3>Data retention</h3>
+    <p>
+      Curio is not responsible for loss of data due to device failure, operating system updates, accidental deletion, or other circumstances. We strongly recommend enabling device backups or CloudKit sync (iOS) to prevent data loss.
+    </p>
+  </section>
+
+  <!-- 9. LIMITATION OF LIABILITY -->
+  <section id="liability">
+    <h2><span class="num">9</span> Limitation of Liability</h2>
+
+    <div class="callout red">
+      <strong>Important limitation</strong>
+      To the maximum extent permitted by applicable law, Gopal Bagaswar shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages arising out of or related to your use or inability to use the App.
+    </div>
+
+    <p>
+      This includes, without limitation, damages for:
+    </p>
+    <ul>
+      <li>Loss of data, progress, streaks, or other App content</li>
+      <li>Loss of profits, revenue, or business opportunities</li>
+      <li>Cost of substitute goods or services</li>
+      <li>Any inaccuracy in educational content</li>
+      <li>Unauthorized access to your locally stored data</li>
+      <li>Any other matter relating to the App</li>
+    </ul>
+
+    <p>
+      In jurisdictions that do not allow the exclusion or limitation of liability for consequential or incidental damages, Gopal Bagaswar's liability is limited to the maximum extent permitted by law. In all cases, the total aggregate liability of Gopal Bagaswar to you for any claims arising from or related to the App shall not exceed the amount you paid for the App (or, if the App was free, zero dollars / zero rupees).
+    </p>
+  </section>
+
+  <!-- 10. INDEMNIFICATION -->
+  <section id="indemnification">
+    <h2><span class="num">10</span> Indemnification</h2>
+    <p>
+      You agree to indemnify, defend, and hold harmless Gopal Bagaswar from and against any claims, liabilities, damages, losses, and expenses (including reasonable legal fees) arising out of or in connection with:
+    </p>
+    <ul>
+      <li>Your use of or inability to use the App</li>
+      <li>Your violation of these Terms</li>
+      <li>Your violation of any third-party rights</li>
+      <li>Any content you import into the App that infringes a third party's rights</li>
+    </ul>
+  </section>
+
+  <!-- 11. TERMINATION -->
+  <section id="termination">
+    <h2><span class="num">11</span> Termination</h2>
+    <p>
+      These Terms are effective until terminated by either party. Your license to use the App terminates automatically if you fail to comply with any provision of these Terms. You may terminate these Terms at any time by deleting the App from your device.
+    </p>
+    <p>
+      Gopal Bagaswar reserves the right to discontinue the App or restrict access to it at any time, without notice and without liability, for any reason including discontinuation of the project.
+    </p>
+    <p>
+      Upon termination, the sections of these Terms that by their nature should survive termination (including Intellectual Property, Disclaimers, Limitation of Liability, Indemnification, and Governing Law) shall continue to apply.
+    </p>
+  </section>
+
+  <!-- 12. GOVERNING LAW -->
+  <section id="governing-law">
+    <h2><span class="num">12</span> Governing Law and Dispute Resolution</h2>
+
+    <h3>Governing law</h3>
+    <p>
+      These Terms are governed by and construed in accordance with the laws of <strong>India</strong>, without regard to its conflict of law principles.
+    </p>
+
+    <h3>Jurisdiction</h3>
+    <p>
+      Any dispute arising out of or in connection with these Terms or the App shall be subject to the exclusive jurisdiction of the courts located in India. If you are accessing the App from outside India, you are responsible for compliance with local laws.
+    </p>
+
+    <h3>Informal resolution</h3>
+    <p>
+      Before initiating any formal legal proceeding, you agree to first contact us at the address in Section 14 and attempt to resolve the dispute informally. We will make a good-faith effort to resolve the matter within 30 days of receiving your notice.
+    </p>
+
+    <h3>Apple and Google</h3>
+    <p>
+      Notwithstanding the foregoing, Apple Inc. and Google LLC are third-party beneficiaries of these Terms with respect to App Store and Google Play distribution, and may enforce these Terms against you. Any maintenance and support obligations for the App are the sole responsibility of Gopal Bagaswar, not Apple or Google.
+    </p>
+  </section>
+
+  <!-- 13. CHANGES TO TERMS -->
+  <section id="changes">
+    <h2><span class="num">13</span> Changes to These Terms</h2>
+    <p>
+      We reserve the right to modify these Terms at any time. When we make material changes, we will update the "Effective Date" at the top of this document and provide notice within the App on the next launch following the update.
+    </p>
+    <p>
+      Your continued use of the App after changes take effect constitutes your acceptance of the revised Terms. If you do not agree to the revised Terms, your only recourse is to stop using the App and delete it from your device.
+    </p>
+    <p>
+      We recommend reviewing these Terms periodically. The current version is always available within the App and on the App's store listing pages.
+    </p>
+  </section>
+
+  <!-- 14. CONTACT -->
+  <section id="contact">
+    <h2><span class="num">14</span> Contact</h2>
+    <p>For questions, concerns, or notices under these Terms, please contact us:</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <span class="label">Developer</span>
+        <span>Gopal Bagaswar</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">Email</span>
+        <a href="mailto:gopalbagaswar7@gmail.com">gopalbagaswar7@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">App</span>
+        <span>Curio: AI Engineer Map</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">iOS Bundle</span>
+        <span>com.gopal.Curio</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">Android</span>
+        <span>com.gopal.curio</span>
+      </div>
+    </div>
+    <p style="margin-top:16px; font-size:14px; color:var(--muted);">
+      We aim to respond to all inquiries within 30 days.
+    </p>
+  </section>
+
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <p>Curio: AI Engineer Map &mdash; Terms of Service</p>
+  <p style="margin-top:4px;">Effective Date: <strong>March 14, 2026</strong> &nbsp;&bull;&nbsp; Developer: Gopal Bagaswar</p>
+  <div class="footer-links">
+    <a href="privacy.html">Privacy Policy</a>
+    <a href="mailto:gopalbagaswar7@gmail.com">Contact</a>
+  </div>
+</footer>
+
 </body>
 </html>

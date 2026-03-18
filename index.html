@@ -3,31 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Curio - Learn Anything</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.7; color: #1a1a1a; background: #fafafa; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
-        .container { max-width: 480px; text-align: center; background: #fff; padding: 48px; border-radius: 24px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-        .icon { width: 80px; height: 80px; background: #10B981; border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-size: 40px; }
-        h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
-        .tagline { font-size: 16px; color: #6B7280; margin-bottom: 32px; }
-        .links { display: flex; flex-direction: column; gap: 12px; }
-        .links a { display: block; padding: 14px 24px; background: #f0fdf4; color: #10B981; text-decoration: none; border-radius: 12px; font-weight: 600; font-size: 15px; transition: background 0.2s; }
-        .links a:hover { background: #dcfce7; }
-        .footer { margin-top: 32px; font-size: 13px; color: #9CA3AF; }
-        .footer a { color: #10B981; text-decoration: none; }
-    </style>
+    <title>Curio — Learn Anything in Depth</title>
+    <meta name="description" content="Curio turns any AI chatbot into your personal tutor. Pick a topic, get a full curriculum, master it day by day.">
+    <meta name="theme-color" content="#10B981">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/icon-128.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=42">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
 </head>
 <body>
-    <div class="container">
-        <div class="icon">🐱</div>
-        <h1>Curio</h1>
-        <p class="tagline">Learn Anything, One Day at a Time</p>
-        <div class="links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Service</a>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav class="nav" id="nav">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <img src="assets/icon-64.png" alt="Curio" class="nav-logo-icon">
+                <span class="nav-logo-text">curio</span>
+            </a>
+            <a href="#download" class="nav-cta">Download Free</a>
         </div>
-        <p class="footer">Questions? <a href="mailto:curio.app.help@gmail.com">curio.app.help@gmail.com</a></p>
+    </nav>
+
+    <!-- TRAVELLING PHONE (fixed, moves between sections) -->
+    <div class="travel-phone" id="travelPhone">
+        <div class="phone-frame">
+            <div class="phone-notch"></div>
+            <div class="phone-screen-wrap">
+                <!-- Screen 0: Onboarding -->
+                <img src="screenshots/screen1-onboarding.png" alt="Curio" class="travel-screen ts-0" style="opacity:1">
+                <!-- Screen 1: Profile -->
+                <img src="screenshots/screen-profile.png" alt="Curio" class="travel-screen ts-1" style="opacity:0">
+                <!-- Screen 2: Flashcards -->
+                <div class="travel-screen ts-2 placeholder-screen flashcard-screen" style="opacity:0">
+                    <div class="ph-header">Flashcards</div>
+                    <div class="ph-card"><div class="ph-card-label">Q</div><div class="ph-card-text">What is backpropagation?</div></div>
+                    <div class="ph-buttons"><div class="ph-btn red">Again</div><div class="ph-btn yellow">Hard</div><div class="ph-btn green">Good</div><div class="ph-btn emerald">Easy</div></div>
+                    <div class="ph-progress">12 / 20 cards</div>
+                </div>
+                <!-- Screen 3: Today -->
+                <div class="travel-screen ts-3 placeholder-screen today-screen" style="opacity:0">
+                    <div class="ph-header">Today</div>
+                    <div class="ph-day-badge">Day 5 · Machine Learning</div>
+                    <div class="ph-checklist">
+                        <div class="ph-check done">📖 Read: Neural Networks</div>
+                        <div class="ph-check done">🃏 Flashcards: 20 cards</div>
+                        <div class="ph-check">📝 Quiz: Chapter 5</div>
+                        <div class="ph-check">🔨 Build: Train a model</div>
+                        <div class="ph-check">🎓 Feynman: Teach it</div>
+                    </div>
+                    <div class="ph-xp-bar"><div class="ph-xp-fill"></div></div>
+                    <div class="ph-xp-label">120 / 300 XP today</div>
+                </div>
+                <!-- Screen 4: Offline -->
+                <div class="travel-screen ts-4 placeholder-screen offline-screen" style="opacity:0">
+                    <div class="ph-offline-icon">✈️</div>
+                    <div class="ph-offline-title">Airplane Mode</div>
+                    <div class="ph-offline-sub">Everything still works.</div>
+                    <div class="ph-offline-items">
+                        <div class="ph-offline-item">✓ Flashcards</div>
+                        <div class="ph-offline-item">✓ Quizzes</div>
+                        <div class="ph-offline-item">✓ Build Tasks</div>
+                        <div class="ph-offline-item">✓ Progress Tracking</div>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="hero-inner">
+            <p class="label">YOUR LEARNING COMPANION</p>
+            <h1 class="display-title">Learn <span class="accent">Anything</span><br>in depth.</h1>
+            <p class="body-text center">Pick any topic. AI builds your curriculum. Master it day by day.</p>
+            <div class="hero-cta">
+                <a href="#download" class="btn-primary">Download Free</a>
+                <a href="#features" class="btn-ghost">See how it works ↓</a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span>SCROLL</span>
+            <svg width="14" height="24" viewBox="0 0 14 24" fill="none"><path d="M7 0V22M7 22L1 16M7 22L13 16" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+    </section>
+
+    <!-- Features (text only — phone travels separately) -->
+    <div id="features">
+
+        <section class="feature-row" data-direction="right">
+            <div class="feature-text">
+                <p class="label">AI-POWERED CURRICULUM</p>
+                <h2 class="section-title">Paste one prompt.<br><span class="accent">Get a full roadmap.</span></h2>
+                <p class="body-text">Pick any LLM — ChatGPT, Claude, Gemini. Curio generates a personalized mega-prompt, you paste it, and get back a structured day-by-day learning plan.</p>
+                <div class="feature-pills">
+                    <span class="pill">ChatGPT</span>
+                    <span class="pill">Claude</span>
+                    <span class="pill">Gemini</span>
+                </div>
+            </div>
+            <div class="phone-placeholder"></div>
+        </section>
+
+        <section class="feature-row" data-direction="left">
+            <div class="phone-placeholder"></div>
+            <div class="feature-text">
+                <p class="label">GAMIFICATION & XP</p>
+                <h2 class="section-title">Level up your<br><span class="accent">knowledge.</span></h2>
+                <p class="body-text">Earn XP for every activity. Track streaks, climb from Seedling to Redwood, and watch your progress grow with beautiful stats.</p>
+                <div class="level-badges">
+                    <span class="badge">🌱 Seedling</span>
+                    <span class="badge">🌿 Sprout</span>
+                    <span class="badge">🌳 Sapling</span>
+                    <span class="badge">🌲 Tree</span>
+                    <span class="badge active">🏔️ Redwood</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-row" data-direction="right">
+            <div class="feature-text">
+                <p class="label">SPACED REPETITION</p>
+                <h2 class="section-title">Remember<br><span class="accent">everything.</span></h2>
+                <p class="body-text">SM-2 algorithm schedules flashcard reviews at the perfect interval. Study less, remember more. The science of memory, built in.</p>
+                <div class="feature-pills">
+                    <span class="pill green">Flashcards</span>
+                    <span class="pill red">Quizzes</span>
+                    <span class="pill orange">Build Tasks</span>
+                    <span class="pill yellow">Feynman</span>
+                </div>
+            </div>
+            <div class="phone-placeholder"></div>
+        </section>
+
+        <section class="feature-row" data-direction="left">
+            <div class="phone-placeholder"></div>
+            <div class="feature-text">
+                <p class="label">DAILY MISSIONS</p>
+                <h2 class="section-title">Your day,<br><span class="accent">structured.</span></h2>
+                <p class="body-text">Every day, Curio serves you a focused checklist: read, review flashcards, take a quiz, build something, and teach it back. No decision fatigue.</p>
+            </div>
+        </section>
+
+        <section class="feature-row" data-direction="right">
+            <div class="feature-text">
+                <p class="label">WORKS OFFLINE</p>
+                <h2 class="section-title">No internet?<br><span class="accent">No problem.</span></h2>
+                <p class="body-text">Everything works offline after import. Your data stays on your device. Private, fast, and always available — even on a plane.</p>
+                <div class="feature-pills">
+                    <span class="pill">Offline-first</span>
+                    <span class="pill">iCloud sync</span>
+                    <span class="pill">100% private</span>
+                </div>
+            </div>
+            <div class="phone-placeholder"></div>
+        </section>
+
+    </div>
+
+    <!-- CTA -->
+    <section class="cta-section" id="download">
+        <p class="label">START LEARNING</p>
+        <h2 class="section-title center">Ready to <span class="accent">master</span><br>something new?</h2>
+        <p class="body-text center">Fully offline. Private. Free.</p>
+        <div class="cta-buttons">
+            <a href="#" class="store-button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+                <div class="store-button-text"><span class="store-small">Download on the</span><span class="store-big">App Store</span></div>
+            </a>
+            <span class="coming-soon-badge">Android coming soon</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand"><img src="assets/icon-64.png" alt="" class="footer-icon"><span>curio</span></div>
+            <div class="footer-links"><a href="privacy.html" class="footer-link">Privacy</a><a href="terms.html" class="footer-link">Terms</a></div>
+            <div class="footer-copy">&copy; 2026 Curio. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=42"></script>
 </body>
 </html>
